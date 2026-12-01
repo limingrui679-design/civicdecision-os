@@ -1,10 +1,16 @@
 """Preserve public observations and never turn access-denied traffic into numeric zero."""
 
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 
-from scripts import collect_github_funnel as collector
+script = Path(__file__).resolve().parents[1] / "scripts" / "collect_github_funnel.py"
+spec = spec_from_file_location("collect_github_funnel", script)
+assert spec is not None and spec.loader is not None
+collector = module_from_spec(spec)
+spec.loader.exec_module(collector)
 
 
 def response(path, token):
