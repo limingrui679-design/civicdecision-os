@@ -17,6 +17,10 @@ from typing import Any
 API_ROOT = "https://api.github.com"
 
 
+class TrafficAccessDenied(RuntimeError):
+    """GitHub denied a private traffic endpoint for this authentication scope."""
+
+
 def request_json(path: str, token: str) -> Any:
     request = urllib.request.Request(
         f"{API_ROOT}{path}",
@@ -34,6 +38,12 @@ def request_json(path: str, token: str) -> Any:
         except urllib.error.HTTPError as exc:
             if exc.code < 500 or attempt == 2:
                 detail = exc.read().decode("utf-8", errors="replace")[:500]
+                if (
+                    exc.code == 403
+                    and "/traffic/" in path
+                    and "Resource not accessible by integration" in detail
+                ):
+                    raise TrafficAccessDenied(path) from exc
                 raise RuntimeError(f"GitHub API {exc.code} for {path}: {detail}") from exc
         except (
             ConnectionError,
@@ -48,12 +58,23 @@ def request_json(path: str, token: str) -> Any:
     raise AssertionError("unreachable GitHub API retry state")
 
 
-def collect(repo: str, token: str) -> dict[str, Any]:
+def collect(repo: str, token: str, *, allow_partial_traffic: bool = False) -> dict[str, Any]:
     repository = request_json(f"/repos/{repo}", token)
-    views = request_json(f"/repos/{repo}/traffic/views", token)
-    clones = request_json(f"/repos/{repo}/traffic/clones", token)
-    referrers = request_json(f"/repos/{repo}/traffic/popular/referrers", token)
-    paths = request_json(f"/repos/{repo}/traffic/popular/paths", token)
+    traffic: dict[str, Any] = {}
+    unavailable: list[str] = []
+    for name, suffix in (
+        ("views_14_days", "views"),
+        ("clones_14_days", "clones"),
+        ("popular_referrers", "popular/referrers"),
+        ("popular_paths", "popular/paths"),
+    ):
+        try:
+            traffic[name] = request_json(f"/repos/{repo}/traffic/{suffix}", token)
+        except TrafficAccessDenied:
+            if not allow_partial_traffic:
+                raise
+            unavailable.append(name)
+            traffic[name] = None
     releases = request_json(f"/repos/{repo}/releases?per_page=20", token)
 
     release_assets = [
@@ -71,15 +92,16 @@ def collect(repo: str, token: str) -> dict[str, Any]:
         "schema_version": "1.0.0",
         "collected_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "repository": repo,
+        "traffic_availability": {
+            "state": "partial" if unavailable else "complete",
+            "permission_denied": unavailable,
+        },
         "signals": {
             "stars": repository["stargazers_count"],
             "forks": repository["forks_count"],
             "subscribers": repository["subscribers_count"],
             "open_issues": repository["open_issues_count"],
-            "views_14_days": views,
-            "clones_14_days": clones,
-            "popular_referrers": referrers,
-            "popular_paths": paths,
+            **traffic,
             "release_assets": release_assets,
         },
         "claim_boundary": [
@@ -95,11 +117,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default="limingrui679-design/civicdecision-os")
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--allow-partial-traffic",
+        action="store_true",
+        help="Retain public signals and record integration-denied traffic fields as null.",
+    )
     args = parser.parse_args()
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         parser.error("GITHUB_TOKEN is required and must not be committed or printed")
-    report = collect(args.repo, token)
+    report = collect(args.repo, token, allow_partial_traffic=args.allow_partial_traffic)
+    if report["traffic_availability"]["permission_denied"]:
+        print("Private traffic fields unavailable with the workflow token.", file=sys.stderr)
     payload = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.write_text(payload, encoding="utf-8")
