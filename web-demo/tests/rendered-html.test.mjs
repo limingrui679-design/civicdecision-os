@@ -1,13 +1,26 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { after, before } from "node:test";
+import { fileURLToPath } from "node:url";
+import { unstable_dev } from "wrangler";
 
-async function requestPath(path = "/") {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
-  return worker.fetch(new Request(`http://localhost${path}`, { headers: { accept: "text/html" } }), {
-    ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) },
-  }, { waitUntil() {}, passThroughOnException() {} });
+let worker;
+before(async () => {
+  const build = new URL("../dist/server/", import.meta.url);
+  worker = await unstable_dev(fileURLToPath(new URL("index.js", build)), {
+    config: fileURLToPath(new URL("wrangler.json", build)),
+    ip: "127.0.0.1",
+    port: 0,
+    local: true,
+    logLevel: "error",
+    experimental: { disableExperimentalWarning: true, disableDevRegistry: true },
+  });
+});
+after(async () => {
+  await worker?.stop();
+});
+
+function requestPath(path = "/") {
+  return worker.fetch(path, { headers: { accept: "text/html" } });
 }
 
 test("renders the CivicDecision public walkthrough", async () => {
