@@ -20,8 +20,14 @@ jobs:
           python-version: "3.12"
       - name: Collect bounded GitHub signals
         env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/collect_github_funnel.py --output github-funnel.json
+          GITHUB_TOKEN: ${{ secrets.TRAFFIC_READ_TOKEN || github.token }}
+          HAS_TRAFFIC_ACCESS: ${{ secrets.TRAFFIC_READ_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TRAFFIC_ACCESS" = "true" ]; then
+            python scripts/collect_github_funnel.py --output github-funnel.json
+          else
+            python scripts/collect_github_funnel.py --allow-partial-traffic --output github-funnel.json
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: github-funnel-${{ github.run_id }}
