@@ -685,3 +685,120 @@
     content: " ";
   }
 }
+.cd-home .case-tabs button.active,
+.cd-home .button.primary {
+  background: #a43c21;
+  color: white;
+}
+.cd-home .case-tabs button span,
+.cd-home .case-tabs button.active span {
+  font-size: 0.81rem;
+  color: #ffceb9;
+}
+.cd-home .terminal-head small {
+  color: #dbece7;
+  font-size: 0.88rem;
+}
+.cd-home .terminal pre,
+.cd-home .terminal code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cd-skip {
+  position: absolute;
+  left: -200vw;
+  z-index: 12;
+}
+.cd-skip:focus {
+  left: 5vw;
+  top: 1rem;
+  background: white;
+  color: #173733;
+  padding: 0.8rem;
+}
+.cd-trace,
+.cd-key {
+  display: flex;
+  gap: 0.65rem 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cd-trace button {
+  background: #123b39;
+  border: 1px solid #123b39;
+  color: white;
+  border-radius: 5px;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+  min-height: 44px;
+}
+.cd-trace .cd-text {
+  margin: 0;
+}
+.cd-trace button[aria-pressed="true"] {
+  background: #fff;
+  color: #123b39;
+}
+.cd-key {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.cd-key span {
+  display: inline-flex;
+  gap: 0.38rem;
+  align-items: center;
+}
+.cd-key i {
+  display: inline-block;
+  width: 0.86rem;
+  height: 0.86rem;
+  border: 1px solid #122f3955;
+  border-radius: 2px;
+}
+.cd-map > .cd-key {
+  padding: 0.6rem 1rem;
+}
+.cd-stack {
+  display: flex;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 3px;
+  margin: 1.2rem 0 0.7rem;
+}
+.cd-shift {
+  margin: 1.2rem 0;
+}
+.cd-shift p:last-child {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+}
+.cd-home summary,
+.cd-home .header-link {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.cd-home .cd-drawing .cd-tract:hover {
+  stroke: #092c37;
+  stroke-width: 0.13;
+}
+@media (max-width: 650px) {
+  .cd-map-scale {
+    font-size: 1.14px;
+  }
+  .cd-home :is(button, select) {
+    min-height: 42px;
+  }
+  .cd-home .cd-map button {
+    font-size: 0.875rem;
+  }
+  .cd-table > div {
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-home * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

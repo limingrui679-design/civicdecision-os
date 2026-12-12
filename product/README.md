@@ -11,6 +11,10 @@
 
 Weights combine the adult population and the published prevalence of transportation hardship. The model counts each covered center once, including where two radii overlap. It measures a geographic proxy. Street travel times, site availability and operating capacity require local data.
 
+## Who changes coverage?
+
+The map compares the overall-first and priority-first plans at the same radius and site count. Each of the 222 tract centers belongs to exactly one group. The graphic separates gains, losses, shared coverage and centers outside both plans. Select **Trace changes** to see the identities on the map. These counts give every tract one vote, while the coverage percentages weight tracts by modeled need.
+
 ## From evidence to the screen
 
 ```mermaid

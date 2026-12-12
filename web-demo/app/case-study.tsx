@@ -52,24 +52,68 @@ export function CaseStudy() {
             key={key}
             onClick={() => setSelected(key)}
             role="tab"
+            id={`case-tab-${key}`}
+            tabIndex={selected === key ? 0 : -1}
+            onKeyDown={(e) => {
+              if (
+                !["ArrowDown", "ArrowRight", "ArrowLeft", "ArrowUp", "Home", "End"].includes(e.key)
+              )
+                return;
+              e.preventDefault();
+              const keys = Object.keys(runs) as RunName[];
+              const offset = ["ArrowDown", "ArrowRight"].includes(e.key) ? 1 : -1;
+              const next =
+                e.key === "Home"
+                  ? keys[0]
+                  : e.key === "End"
+                    ? keys[keys.length - 1]
+                    : keys[(keys.indexOf(key) + offset + keys.length) % keys.length];
+              setSelected(next);
+              document.getElementById(`case-tab-${next}`)?.focus();
+            }}
             type="button"
           >
-            <span>{key === "completed" ? "01" : "02"}</span>{runs[key].label}
+            <span>{key === "completed" ? "01" : "02"}</span>
+            {runs[key].label}
           </button>
         ))}
       </div>
-      <article className="case-panel" id="case-panel" role="tabpanel" aria-live="polite">
+      <div
+        className="case-panel"
+        id="case-panel"
+        aria-labelledby={`case-tab-${selected}`}
+        role="tabpanel"
+        tabIndex={0}
+        aria-live="polite"
+      >
         <div className="case-panel-head">
-          <div><p>Reference DecisionPack</p><h3>{run.headline}</h3></div>
+          <div>
+            <p>Reference DecisionPack</p>
+            <h3>{run.headline}</h3>
+          </div>
           <span className={`case-status ${run.statusClass}`}>{run.status}</span>
         </div>
-        <div className="case-run"><span>Run</span><code>{run.run}</code></div>
-        <div className="case-result"><span>Result</span><strong>{run.result}</strong></div>
-        <div className="case-metrics">
-          {run.metrics.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+        <div className="case-run">
+          <span>Run</span>
+          <code>{run.run}</code>
         </div>
-        <p className="case-note"><span aria-hidden="true">↳</span>{run.note}</p>
-      </article>
+        <div className="case-result">
+          <span>Result</span>
+          <strong>{run.result}</strong>
+        </div>
+        <div className="case-metrics">
+          {run.metrics.map(([label, value]) => (
+            <div key={label}>
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </div>
+          ))}
+        </div>
+        <p className="case-note">
+          <span aria-hidden="true">↳</span>
+          {run.note}
+        </p>
+      </div>
     </div>
   );
 }
