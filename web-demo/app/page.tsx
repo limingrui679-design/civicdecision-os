@@ -23,6 +23,11 @@ export default function Home() {
   return (
     <main className="cd-home" id="top">
       <a className="cd-skip" href="#county">Skip to site comparison</a>
+      {/* A streamed response can show the header before the study module arrives. */}
+      <div id="study-pending" popover="auto">
+        <span role="status">Opening study…</span>
+        <a href="?study=worst-case">Reload study</a>
+      </div>
       <header className="site-header">
         <a className="brand" href="#top" title="CivicDecision home">
           <span className="brand-mark" aria-hidden="true"><i /></span>
