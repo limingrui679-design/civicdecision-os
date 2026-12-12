@@ -47,7 +47,7 @@ export default function Home() {
             <p>Run the same ten-tract heat-access case under two different constraints. Compare a feasible plan with a zero-radius scenario where no plan qualifies.</p>
           </div>
           <CaseStudy />
-          <div className="evidence-stack" aria-label="Evidence layers in the reference case">
+          <div className="evidence-stack" role="group" aria-label="Evidence layers in the reference case">
             {evidenceTypes.map(([type, description]) => (
               <article key={type}><span>{type}</span><p>{description}</p></article>
             ))}
@@ -106,7 +106,7 @@ export default function Home() {
             <a className="button quiet" href={`${repository}/blob/main/examples/outputs/suffolk-heat-access/decision-brief.md`}>Read the DecisionPack brief</a>
           </div>
         </div>
-        <div className="terminal" aria-label="Installation commands">
+        <div className="terminal" role="group" aria-label="Installation commands">
           <div className="terminal-head"><span /><span /><span /><small>local terminal</small></div>
           <pre><code>{`git clone ${repository}.git\ncd civicdecision-os\npython -m venv .venv\n. .venv/bin/activate\npython -m pip install -e '.[api]'\ncivicdecision serve --root .`}</code></pre>
           <p>Then open <strong>http://127.0.0.1:8000</strong></p>
