@@ -1,0 +1,250 @@
+{
+  "tracts": 222,
+  "new_tracts": 212,
+  "priority_tracts": 56,
+  "rows": [
+    {
+      "radius": 1.25,
+      "site_count": 1,
+      "method": "Frozen sample plan",
+      "sites": [
+        "25025000402"
+      ],
+      "alternatives": 222,
+      "overall": 2.669,
+      "priority": 0.698,
+      "new_tracts": 0.57,
+      "covered_tracts": 8
+    },
+    {
+      "radius": 1.25,
+      "site_count": 1,
+      "method": "County total first",
+      "sites": [
+        "25025010404"
+      ],
+      "alternatives": 222,
+      "overall": 11.468,
+      "priority": 14.174,
+      "new_tracts": 11.92,
+      "covered_tracts": 22
+    },
+    {
+      "radius": 1.25,
+      "site_count": 1,
+      "method": "County priority first",
+      "sites": [
+        "25025090300"
+      ],
+      "alternatives": 222,
+      "overall": 9.676,
+      "priority": 23.257,
+      "new_tracts": 10.057,
+      "covered_tracts": 13
+    },
+    {
+      "radius": 1.25,
+      "site_count": 2,
+      "method": "Frozen sample plan",
+      "sites": [
+        "25025000201",
+        "25025000503"
+      ],
+      "alternatives": 24531,
+      "overall": 3.931,
+      "priority": 0.698,
+      "new_tracts": 0.765,
+      "covered_tracts": 11
+    },
+    {
+      "radius": 1.25,
+      "site_count": 2,
+      "method": "County total first",
+      "sites": [
+        "25025010404",
+        "25025090300"
+      ],
+      "alternatives": 24531,
+      "overall": 21.144,
+      "priority": 37.431,
+      "new_tracts": 21.977,
+      "covered_tracts": 35
+    },
+    {
+      "radius": 1.25,
+      "site_count": 2,
+      "method": "County priority first",
+      "sites": [
+        "25025080601",
+        "25025090300"
+      ],
+      "alternatives": 24531,
+      "overall": 19.587,
+      "priority": 42.347,
+      "new_tracts": 20.36,
+      "covered_tracts": 27
+    },
+    {
+      "radius": 2.5,
+      "site_count": 1,
+      "method": "Frozen sample plan",
+      "sites": [
+        "25025000402"
+      ],
+      "alternatives": 222,
+      "overall": 6.01,
+      "priority": 0.698,
+      "new_tracts": 2.45,
+      "covered_tracts": 16
+    },
+    {
+      "radius": 2.5,
+      "site_count": 1,
+      "method": "County total first",
+      "sites": [
+        "25025080300"
+      ],
+      "alternatives": 222,
+      "overall": 32.206,
+      "priority": 52.188,
+      "new_tracts": 33.475,
+      "covered_tracts": 59
+    },
+    {
+      "radius": 2.5,
+      "site_count": 1,
+      "method": "County priority first",
+      "sites": [
+        "25025090600"
+      ],
+      "alternatives": 222,
+      "overall": 27.597,
+      "priority": 53.515,
+      "new_tracts": 28.685,
+      "covered_tracts": 48
+    },
+    {
+      "radius": 2.5,
+      "site_count": 2,
+      "method": "Frozen sample plan",
+      "sites": [
+        "25025000201",
+        "25025000503"
+      ],
+      "alternatives": 24531,
+      "overall": 7.133,
+      "priority": 0.698,
+      "new_tracts": 3.472,
+      "covered_tracts": 19
+    },
+    {
+      "radius": 2.5,
+      "site_count": 2,
+      "method": "County total first",
+      "sites": [
+        "25025070901",
+        "25025092300"
+      ],
+      "alternatives": 24531,
+      "overall": 49.939,
+      "priority": 72.37,
+      "new_tracts": 51.908,
+      "covered_tracts": 89
+    },
+    {
+      "radius": 2.5,
+      "site_count": 2,
+      "method": "County priority first",
+      "sites": [
+        "25025080300",
+        "25025100100"
+      ],
+      "alternatives": 24531,
+      "overall": 46.976,
+      "priority": 77.214,
+      "new_tracts": 48.828,
+      "covered_tracts": 83
+    },
+    {
+      "radius": 5,
+      "site_count": 1,
+      "method": "Frozen sample plan",
+      "sites": [
+        "25025000402"
+      ],
+      "alternatives": 222,
+      "overall": 13.832,
+      "priority": 4.925,
+      "new_tracts": 10.435,
+      "covered_tracts": 34
+    },
+    {
+      "radius": 5,
+      "site_count": 1,
+      "method": "County total first",
+      "sites": [
+        "25025081301"
+      ],
+      "alternatives": 222,
+      "overall": 60.946,
+      "priority": 78.697,
+      "new_tracts": 61.716,
+      "covered_tracts": 125
+    },
+    {
+      "radius": 5,
+      "site_count": 1,
+      "method": "County priority first",
+      "sites": [
+        "25025081900"
+      ],
+      "alternatives": 222,
+      "overall": 59.552,
+      "priority": 82.669,
+      "new_tracts": 61.9,
+      "covered_tracts": 121
+    },
+    {
+      "radius": 5,
+      "site_count": 2,
+      "method": "Frozen sample plan",
+      "sites": [
+        "25025000201",
+        "25025000503"
+      ],
+      "alternatives": 24531,
+      "overall": 21.718,
+      "priority": 16.545,
+      "new_tracts": 18.632,
+      "covered_tracts": 48
+    },
+    {
+      "radius": 5,
+      "site_count": 2,
+      "method": "County total first",
+      "sites": [
+        "25025050700",
+        "25025120400"
+      ],
+      "alternatives": 24531,
+      "overall": 85.5,
+      "priority": 98.488,
+      "new_tracts": 87.239,
+      "covered_tracts": 186
+    },
+    {
+      "radius": 5,
+      "site_count": 2,
+      "method": "County priority first",
+      "sites": [
+        "25025050700",
+        "25025120301"
+      ],
+      "alternatives": 24531,
+      "overall": 84.958,
+      "priority": 98.518,
+      "new_tracts": 88.106,
+      "covered_tracts": 183
+    }
+  ]
+}

@@ -10,6 +10,9 @@ In a ten-tract Suffolk County sample, covering **75% of modeled overall need and
 
 ## Explore the project
 
+[Compare the ten-tract plan against all 222 county tracts →](https://limingrui679-design.github.io/civicdecision-os/county-access.html) · [CDC records and exact enumeration](examples/suffolk-county-transfer/)
+
+
 | Work with | Open |
 |---|---|
 | Candidate sites, policy constraints, budgets and sensitivity | [Suffolk decision brief](examples/outputs/suffolk-heat-access/decision-brief.md) |
