@@ -164,6 +164,9 @@ async function civic(p, w, m) {
             heading: await p.locator("h1:visible").first().innerText(),
           });
           await seen(p, w, "home");
+          for (const name of ["Evidence layers in the reference case", "Installation commands"]) {
+            assert.equal(await p.getByRole("group", { name, exact: true }).count(), 1);
+          }
           const source = p.locator('[data-repo="code"]');
           assert(await source.isVisible(), "Source link is hidden");
           for (const [id, url] of Object.entries({
