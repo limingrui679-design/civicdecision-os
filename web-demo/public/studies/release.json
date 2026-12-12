@@ -11,7 +11,7 @@
     "app/frontier.json": "6c0d953b104b423d138aba738ecfa54172915cf8d60e49fcaa54832cf1a5ee3b",
     "app/globals.css": "e384e06e7430dddcab8f03ecc10314ca4238477aafe6f31fc76f64a642d38fa9",
     "app/layout.tsx": "0fed892ae15da3d13460fd67591291d368d5746a641a8fbc0851009b7754197e",
-    "app/page.tsx": "ded1604149ec71e6511a007482fb0845d5aa73f26bd36ed4551df8debd66c74d",
+    "app/page.tsx": "38cbf35691e0ac4c14cb3e2ef7af714722ede60b2eaa9685cb081c2e21c78e3d",
     "app/tracts.json": "31593b7a52f0f0ffd9893df3dbaabea38f36587bc170c1ad711a5ae65e58bfa6",
     "app/validation-study.tsx": "2e648cf58881b4a81d41e9feecf28c06f01aaa693979ead70fa841d11e0ab1c2",
     "build/sites-vite-plugin.ts": "81b7cbfaeb970611572256aba0e313425beb3809f6426f63750696c15d9c756b",
@@ -29,11 +29,13 @@
     "public/evidence.json": "8f0ddd932ab56933a5245e814f2403e39d097984592a3a98b7a0ebf72b2dc288",
     "public/favicon.svg": "56970036e11f010630f3acc4beb92a23e7132eb92481262cc45123878fa9e01c",
     "public/og.png": "0d19d53fc461bd66bcbda1b94b784838f5647e11cac5b7264b2c69fcd3f4ebc5",
+    "public/replication.js": "5a9db0e6c2895826fe49ec9ce16d8eb32ca7225c8a4c08a2a41a0cb05c6be425",
+    "public/replication.json": "830e7a4854252ef9e8b9604b80e499c3f405013192bcbc24d4ad944bf09c543a",
     "public/studies/cdc-places.json": "87a9fe2de5314b1d71c3a5996f226b2fa3189af64eafddce6bca1df3725d1434",
     "public/studies/county-access.json": "4b4f4e0314935319673179039820a9d798fe329e85dc6318b2d09b0b03aba890",
     "public/studies/frontier.csv": "4174cc5e2724f2be8257df914e960e880f55484eada360b88d9c0cef87fa4220",
     "public/studies/source.json": "05eff8f0a454cff1a05917d5637cd07a980768a05b29852ea9d921590bc07ca2",
-    "public/study.css": "1560a4f3e5561b706b236332d7d5d81e96e9a545cc00685ca7c67c72f20576e4",
-    "public/study.js": "a0ef04fee32054bcf7190fa724900e3510a1591d7b3e6ea3465819dda6aa8859"
+    "public/study.css": "d0785f5866cad172386d7a97dac6a76ea8e9ecf01ef96f7061fa296f1b8fe047",
+    "public/study.js": "8c27cf4f68cd22bd5c957a507a376f3f7e7df78ab8f36d1451c73c9eca91b64f"
   }
 }

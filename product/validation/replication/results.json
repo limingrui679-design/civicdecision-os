@@ -1,0 +1,732 @@
+{
+  "title": "Do two sites still protect both groups under a new measure?",
+  "answer": "Across 13 new counties, robust siting lifted the mean worst-case group coverage from 7.78% to 12.17% for mobility difficulty. It beat total-first in 11 counties and tied in 2. Uncapped overall coverage fell from 27.89% to 22.24%.",
+  "metric": "Mean coverage floor for mobility difficulty (%)",
+  "unit": "%",
+  "digits": 2,
+  "rows": [
+    [
+      "Total first",
+      7.784448,
+      "27.89% overall without caps or extra travel"
+    ],
+    [
+      "Priority first",
+      6.630452,
+      "26.65% overall without caps or extra travel"
+    ],
+    [
+      "Balanced",
+      10.342452,
+      "23.57% overall without caps or extra travel"
+    ],
+    [
+      "Robust",
+      12.166248,
+      "22.24% overall without caps or extra travel"
+    ]
+  ],
+  "method": "Using CDC PLACES, each policy chose two sites per county from 129,975 pairs in total, using transportation hardship. We kept the sites and priority groups fixed, switched demand weights to mobility difficulty and averaged each county's lowest group coverage across 18 scenarios. Suffolk served only as a replication check.",
+  "boundary": "Both measures are modeled estimates from the same release. The exercise tests a change of proxy and geography. It cannot establish actual trips, parcel feasibility or service use.",
+  "source": "CDC PLACES, 2025 census tract estimates, Massachusetts",
+  "sourceUrl": "https://data.cdc.gov/d/yjkw-uj5s",
+  "details": {
+    "counties": {
+      "Barnstable": {
+        "tracts": 56,
+        "priority": 14,
+        "pairs": 1540,
+        "plans": [
+          {
+            "sites": [
+              "25001012602",
+              "25001014600"
+            ],
+            "total": 19.05782255,
+            "transport": 2.66335841,
+            "mobility": 2.43960996,
+            "mobility_total": 13.9193655
+          },
+          {
+            "sites": [
+              "25001012602",
+              "25001013700"
+            ],
+            "total": 16.14005847,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 9.97371462
+          },
+          {
+            "sites": [
+              "25001012602",
+              "25001014600"
+            ],
+            "total": 19.05782255,
+            "transport": 2.66335841,
+            "mobility": 2.43960996,
+            "mobility_total": 13.9193655
+          },
+          {
+            "sites": [
+              "25001012001",
+              "25001012800"
+            ],
+            "total": 8.27259,
+            "transport": 5.92575721,
+            "mobility": 6.37743831,
+            "mobility_total": 8.21322333
+          }
+        ]
+      },
+      "Berkshire": {
+        "tracts": 40,
+        "priority": 10,
+        "pairs": 780,
+        "plans": [
+          {
+            "sites": [
+              "25003900900",
+              "25003922100"
+            ],
+            "total": 29.91235553,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 24.48358236
+          },
+          {
+            "sites": [
+              "25003900900",
+              "25003921300"
+            ],
+            "total": 28.78042992,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 21.90968983
+          },
+          {
+            "sites": [
+              "25003900300",
+              "25003912100"
+            ],
+            "total": 25.73438383,
+            "transport": 14.419207,
+            "mobility": 11.3604489,
+            "mobility_total": 20.55216302
+          },
+          {
+            "sites": [
+              "25003900300",
+              "25003912100"
+            ],
+            "total": 25.73438383,
+            "transport": 14.419207,
+            "mobility": 11.3604489,
+            "mobility_total": 20.55216302
+          }
+        ]
+      },
+      "Bristol": {
+        "tracts": 130,
+        "priority": 33,
+        "pairs": 8385,
+        "plans": [
+          {
+            "sites": [
+              "25005640600",
+              "25005651400"
+            ],
+            "total": 32.62681979,
+            "transport": 4.94576279,
+            "mobility": 3.90098411,
+            "mobility_total": 27.1865863
+          },
+          {
+            "sites": [
+              "25005640600",
+              "25005651400"
+            ],
+            "total": 32.62681979,
+            "transport": 4.94576279,
+            "mobility": 3.90098411,
+            "mobility_total": 27.1865863
+          },
+          {
+            "sites": [
+              "25005640201",
+              "25005650800"
+            ],
+            "total": 25.66979624,
+            "transport": 8.82413693,
+            "mobility": 7.02629209,
+            "mobility_total": 21.54326299
+          },
+          {
+            "sites": [
+              "25005640201",
+              "25005650300"
+            ],
+            "total": 19.00532371,
+            "transport": 10.41313654,
+            "mobility": 8.68635624,
+            "mobility_total": 16.14804636
+          }
+        ]
+      },
+      "Dukes": {
+        "tracts": 4,
+        "priority": 1,
+        "pairs": 6,
+        "plans": [
+          {
+            "sites": [
+              "25007200100",
+              "25007200200"
+            ],
+            "total": 55.0869142,
+            "transport": 39.05712169,
+            "mobility": 37.51925044,
+            "mobility_total": 52.95418079
+          },
+          {
+            "sites": [
+              "25007200100",
+              "25007200200"
+            ],
+            "total": 55.0869142,
+            "transport": 39.05712169,
+            "mobility": 37.51925044,
+            "mobility_total": 52.95418079
+          },
+          {
+            "sites": [
+              "25007200100",
+              "25007200200"
+            ],
+            "total": 55.0869142,
+            "transport": 39.05712169,
+            "mobility": 37.51925044,
+            "mobility_total": 52.95418079
+          },
+          {
+            "sites": [
+              "25007200100",
+              "25007200200"
+            ],
+            "total": 55.0869142,
+            "transport": 39.05712169,
+            "mobility": 37.51925044,
+            "mobility_total": 52.95418079
+          }
+        ]
+      },
+      "Essex": {
+        "tracts": 173,
+        "priority": 44,
+        "pairs": 14878,
+        "plans": [
+          {
+            "sites": [
+              "25009205500",
+              "25009250100"
+            ],
+            "total": 38.16664625,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 27.5631628
+          },
+          {
+            "sites": [
+              "25009205500",
+              "25009250100"
+            ],
+            "total": 38.16664625,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 27.5631628
+          },
+          {
+            "sites": [
+              "25009204600",
+              "25009205100"
+            ],
+            "total": 15.42887679,
+            "transport": 3.99280468,
+            "mobility": 3.31714553,
+            "mobility_total": 13.13245621
+          },
+          {
+            "sites": [
+              "25009206300",
+              "25009217401"
+            ],
+            "total": 17.5785358,
+            "transport": 6.89756581,
+            "mobility": 5.46108264,
+            "mobility_total": 14.50002695
+          }
+        ]
+      },
+      "Franklin": {
+        "tracts": 19,
+        "priority": 5,
+        "pairs": 171,
+        "plans": [
+          {
+            "sites": [
+              "25011040501",
+              "25011041301"
+            ],
+            "total": 27.50655025,
+            "transport": 5.85595558,
+            "mobility": 5.22242282,
+            "mobility_total": 23.09505436
+          },
+          {
+            "sites": [
+              "25011040501",
+              "25011041301"
+            ],
+            "total": 27.50655025,
+            "transport": 5.85595558,
+            "mobility": 5.22242282,
+            "mobility_total": 23.09505436
+          },
+          {
+            "sites": [
+              "25011040800",
+              "25011041200"
+            ],
+            "total": 25.62080056,
+            "transport": 16.53701575,
+            "mobility": 13.31031498,
+            "mobility_total": 22.95271552
+          },
+          {
+            "sites": [
+              "25011040800",
+              "25011041301"
+            ],
+            "total": 27.24067419,
+            "transport": 16.78796312,
+            "mobility": 13.31031498,
+            "mobility_total": 22.65789102
+          }
+        ]
+      },
+      "Hampden": {
+        "tracts": 104,
+        "priority": 26,
+        "pairs": 5356,
+        "plans": [
+          {
+            "sites": [
+              "25013800500",
+              "25013802300"
+            ],
+            "total": 35.25889904,
+            "transport": 9.00653378,
+            "mobility": 6.32723767,
+            "mobility_total": 26.4783112
+          },
+          {
+            "sites": [
+              "25013801902",
+              "25013811500"
+            ],
+            "total": 32.18426631,
+            "transport": 2.43219429,
+            "mobility": 1.83845502,
+            "mobility_total": 24.38972106
+          },
+          {
+            "sites": [
+              "25013802400",
+              "25013810800"
+            ],
+            "total": 24.34403357,
+            "transport": 2.57847707,
+            "mobility": 2.29058311,
+            "mobility_total": 20.63786447
+          },
+          {
+            "sites": [
+              "25013800500",
+              "25013810700"
+            ],
+            "total": 21.61520332,
+            "transport": 10.71621393,
+            "mobility": 8.24837832,
+            "mobility_total": 18.34898455
+          }
+        ]
+      },
+      "Hampshire": {
+        "tracts": 35,
+        "priority": 9,
+        "pairs": 595,
+        "plans": [
+          {
+            "sites": [
+              "25015820600",
+              "25015821903"
+            ],
+            "total": 35.87945812,
+            "transport": 2.82760179,
+            "mobility": 2.20915839,
+            "mobility_total": 20.47635245
+          },
+          {
+            "sites": [
+              "25015820300",
+              "25015820600"
+            ],
+            "total": 31.00200561,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 14.17961351
+          },
+          {
+            "sites": [
+              "25015821903",
+              "25015822300"
+            ],
+            "total": 18.02296401,
+            "transport": 8.4728663,
+            "mobility": 7.32927783,
+            "mobility_total": 18.35154472
+          },
+          {
+            "sites": [
+              "25015820101",
+              "25015821901"
+            ],
+            "total": 13.99990644,
+            "transport": 11.86697895,
+            "mobility": 10.51219966,
+            "mobility_total": 14.4160111
+          }
+        ]
+      },
+      "Middlesex": {
+        "tracts": 354,
+        "priority": 89,
+        "pairs": 62481,
+        "plans": [
+          {
+            "sites": [
+              "25017341400",
+              "25017351203"
+            ],
+            "total": 22.24208991,
+            "transport": 4.70141488,
+            "mobility": 2.67081347,
+            "mobility_total": 15.42939092
+          },
+          {
+            "sites": [
+              "25017311900",
+              "25017341400"
+            ],
+            "total": 21.5802021,
+            "transport": 0.24848429,
+            "mobility": 0.18497697,
+            "mobility_total": 16.32937383
+          },
+          {
+            "sites": [
+              "25017350701",
+              "25017351203"
+            ],
+            "total": 16.67955283,
+            "transport": 8.86827764,
+            "mobility": 5.54613157,
+            "mobility_total": 11.42574213
+          },
+          {
+            "sites": [
+              "25017350900",
+              "25017352500"
+            ],
+            "total": 15.4180546,
+            "transport": 10.53621294,
+            "mobility": 6.08919444,
+            "mobility_total": 9.98660794
+          }
+        ]
+      },
+      "Nantucket": {
+        "tracts": 6,
+        "priority": 2,
+        "pairs": 15,
+        "plans": [
+          {
+            "sites": [
+              "25019950201",
+              "25019950400"
+            ],
+            "total": 86.005927,
+            "transport": 50.4350878,
+            "mobility": 35.15340648,
+            "mobility_total": 78.13193204
+          },
+          {
+            "sites": [
+              "25019950201",
+              "25019950400"
+            ],
+            "total": 86.005927,
+            "transport": 50.4350878,
+            "mobility": 35.15340648,
+            "mobility_total": 78.13193204
+          },
+          {
+            "sites": [
+              "25019950201",
+              "25019950400"
+            ],
+            "total": 86.005927,
+            "transport": 50.4350878,
+            "mobility": 35.15340648,
+            "mobility_total": 78.13193204
+          },
+          {
+            "sites": [
+              "25019950201",
+              "25019950400"
+            ],
+            "total": 86.005927,
+            "transport": 50.4350878,
+            "mobility": 35.15340648,
+            "mobility_total": 78.13193204
+          }
+        ]
+      },
+      "Norfolk": {
+        "tracts": 153,
+        "priority": 39,
+        "pairs": 11628,
+        "plans": [
+          {
+            "sites": [
+              "25021400401",
+              "25021417704"
+            ],
+            "total": 16.97474217,
+            "transport": 5.41400315,
+            "mobility": 4.88162698,
+            "mobility_total": 14.33449249
+          },
+          {
+            "sites": [
+              "25021417704",
+              "25021420302"
+            ],
+            "total": 15.76503164,
+            "transport": 3.06411412,
+            "mobility": 2.37637646,
+            "mobility_total": 13.55748051
+          },
+          {
+            "sites": [
+              "25021400401",
+              "25021418002"
+            ],
+            "total": 16.8350999,
+            "transport": 9.93636001,
+            "mobility": 7.66734746,
+            "mobility_total": 14.37749467
+          },
+          {
+            "sites": [
+              "25021400401",
+              "25021417202"
+            ],
+            "total": 14.41611365,
+            "transport": 10.45601091,
+            "mobility": 8.55078411,
+            "mobility_total": 11.95643215
+          }
+        ]
+      },
+      "Plymouth": {
+        "tracts": 110,
+        "priority": 28,
+        "pairs": 5995,
+        "plans": [
+          {
+            "sites": [
+              "25023510400",
+              "25023511301"
+            ],
+            "total": 31.36399567,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 21.45072603
+          },
+          {
+            "sites": [
+              "25023510400",
+              "25023511301"
+            ],
+            "total": 31.36399567,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 21.45072603
+          },
+          {
+            "sites": [
+              "25023502101",
+              "25023511200"
+            ],
+            "total": 12.62911458,
+            "transport": 2.08212158,
+            "mobility": 1.49207362,
+            "mobility_total": 10.71029948
+          },
+          {
+            "sites": [
+              "25023511302",
+              "25023521102"
+            ],
+            "total": 11.14439916,
+            "transport": 3.4900758,
+            "mobility": 2.78595733,
+            "mobility_total": 9.06443966
+          }
+        ]
+      },
+      "Suffolk": {
+        "tracts": 222,
+        "priority": 56,
+        "pairs": 24531,
+        "plans": [
+          {
+            "sites": [
+              "25025070901",
+              "25025092300"
+            ],
+            "total": 49.93911243,
+            "transport": 16.01582945,
+            "mobility": 16.35131136,
+            "mobility_total": 45.83207432
+          },
+          {
+            "sites": [
+              "25025080300",
+              "25025100100"
+            ],
+            "total": 46.97591244,
+            "transport": 8.6976112,
+            "mobility": 8.76133278,
+            "mobility_total": 44.11421307
+          },
+          {
+            "sites": [
+              "25025070902",
+              "25025160102"
+            ],
+            "total": 41.12796221,
+            "transport": 14.98917153,
+            "mobility": 14.89826181,
+            "mobility_total": 35.93019802
+          },
+          {
+            "sites": [
+              "25025010404",
+              "25025100500"
+            ],
+            "total": 40.29268334,
+            "transport": 22.65277906,
+            "mobility": 19.19364585,
+            "mobility_total": 36.29177628
+          }
+        ]
+      },
+      "Worcester": {
+        "tracts": 191,
+        "priority": 48,
+        "pairs": 18145,
+        "plans": [
+          {
+            "sites": [
+              "25027730401",
+              "25027732500"
+            ],
+            "total": 25.98815773,
+            "transport": 1.00039137,
+            "mobility": 0.87331846,
+            "mobility_total": 17.02590724
+          },
+          {
+            "sites": [
+              "25027731900",
+              "25027732600"
+            ],
+            "total": 24.55760583,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 15.76259675
+          },
+          {
+            "sites": [
+              "25027730100",
+              "25027730801"
+            ],
+            "total": 9.50958424,
+            "transport": 0.0,
+            "mobility": 0.0,
+            "mobility_total": 7.67104932
+          },
+          {
+            "sites": [
+              "25027710400",
+              "25027730901"
+            ],
+            "total": 16.12999434,
+            "transport": 4.61502058,
+            "mobility": 4.10640758,
+            "mobility_total": 12.14604269
+          }
+        ]
+      }
+    },
+    "order": [
+      "Total first",
+      "Priority first",
+      "Balanced",
+      "Robust"
+    ],
+    "external_pairs": 129975,
+    "transport": [
+      9.685172,
+      8.156825,
+      12.912833,
+      15.047412
+    ],
+    "mobility": [
+      7.784448,
+      6.630452,
+      10.342452,
+      12.166248
+    ],
+    "total": [
+      35.082337,
+      33.905112,
+      26.971144,
+      25.511386
+    ],
+    "mobility_total": [
+      27.88685,
+      26.652602,
+      23.566159,
+      22.236614
+    ],
+    "wins": 11,
+    "losses": 0,
+    "leave_one_out_pp": [
+      3.80025,
+      4.74695
+    ]
+  }
+}

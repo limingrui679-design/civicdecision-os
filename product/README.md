@@ -74,3 +74,13 @@ A plan chosen for the toughest conditions raises the weaker group’s worst cove
 Pick a site plan and inspect a tract. Open Study, choose a comparison and adjust its reference line. **Copy chart and map link** saves the chart, reference line, site count, radius, allocation rule, coverage group, tract GEOID, map overlays and pilot targets. Open the link and press Escape to return to the saved map. The stress test uses its own two-site assumptions. Changing the map does not recompute that experiment.
 
 A versioned plan accepts only settings available in the controls. An unknown tract or malformed plan restores the default map. The link excludes unrelated query parameters.
+
+## Do two sites still protect both groups under a new measure?
+
+Across 13 new counties, robust siting lifted the mean worst-case group coverage from 7.78% to 12.17% for mobility difficulty. It beat total-first in 11 counties and tied in 2. Uncapped overall coverage fell from 27.89% to 22.24%.
+
+Using CDC PLACES, each policy chose two sites per county from 129,975 pairs in total, using transportation hardship. We kept the sites and priority groups fixed, switched demand weights to mobility difficulty and averaged each county's lowest group coverage across 18 scenarios. Suffolk served only as a replication check.
+
+Both measures are modeled estimates from the same release. The exercise tests a change of proxy and geography. It cannot establish actual trips, parcel feasibility or service use.
+
+[Compare the results](https://civicdecision-os.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
