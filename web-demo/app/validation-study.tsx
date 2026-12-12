@@ -13,6 +13,10 @@ export function ValidationStudy() {
     <>
       {" "}
       <link rel="stylesheet" href="/study.css" />{" "}
+      <div id="study-pending" popover="auto">
+        <span role="status">Opening study…</span>
+        <a href="?study=worst-case">Reload study</a>
+      </div>
       <section className="study-shelf" aria-labelledby="study-entry">
         <img
           loading="lazy"
@@ -28,7 +32,13 @@ export function ValidationStudy() {
             A plan chosen for the toughest conditions raises the weaker group’s worst coverage from
             16.02% to 22.65%. Under ideal conditions, total coverage falls from 49.94% to 40.29%.
           </p>
-          <button type="button" data-study-open="entry" aria-haspopup="dialog">
+          <button
+            type="button"
+            data-study-open="entry"
+            popoverTarget="study-pending"
+            popoverTargetAction="show"
+            aria-haspopup="dialog"
+          >
             Explore the evidence
           </button>
         </div>

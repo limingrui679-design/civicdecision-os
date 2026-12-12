@@ -36,7 +36,7 @@ export default function Home() {
           <a href="#proof">Evidence</a>
           <a href="#start">Start</a>
         </nav>
-        <div className="study-links"><button type="button" className="study-trigger" data-study-open="head" aria-haspopup="dialog" aria-label="Open study · Which two sites hold up under pressure?"><svg viewBox="0 0 22 18" aria-hidden="true" width="19" height="18"><path d="M2 4h17M4 9h11M8 14h12" stroke="currentColor" strokeWidth="1.6"/><path d="M12 1v6M7 6v6M17 11v6" stroke="currentColor" strokeWidth="3"/></svg>Study</button><a className="header-link" data-repo="code" href="https://github.com/limingrui679-design/civicdecision-os/tree/main/web-demo" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div className="study-links"><button type="button" className="study-trigger" data-study-open="head" popoverTarget="study-pending" popoverTargetAction="show" aria-haspopup="dialog" aria-label="Open study · Which two sites hold up under pressure?"><svg viewBox="0 0 22 18" aria-hidden="true" width="19" height="18"><path d="M2 4h17M4 9h11M8 14h12" stroke="currentColor" strokeWidth="1.6"/><path d="M12 1v6M7 6v6M17 11v6" stroke="currentColor" strokeWidth="3"/></svg>Study</button><a className="header-link" data-repo="code" href="https://github.com/limingrui679-design/civicdecision-os/tree/main/web-demo" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </header>
 
       <County />
