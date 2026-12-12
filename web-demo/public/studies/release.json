@@ -10,9 +10,10 @@
     "app/coverage.json": "edf38783a6c8d60bc22feebb88d6b689536d604401a40292455ffc7a583b6f96",
     "app/frontier.json": "6c0d953b104b423d138aba738ecfa54172915cf8d60e49fcaa54832cf1a5ee3b",
     "app/globals.css": "e384e06e7430dddcab8f03ecc10314ca4238477aafe6f31fc76f64a642d38fa9",
-    "app/layout.tsx": "50fcf9cdff48d3d2dee00e360f56778719e976e0b1e1c12e899a8d4a2a6d4fba",
-    "app/page.tsx": "d30f772c6fae97ac54291b99f0a4039a8e4b4c8420628ea40cca123a7e11c1a6",
+    "app/layout.tsx": "0fed892ae15da3d13460fd67591291d368d5746a641a8fbc0851009b7754197e",
+    "app/page.tsx": "7fbcee4e16e31b058108a2223cd38ab69511360531ae9d62f78a627b5282ebc2",
     "app/tracts.json": "31593b7a52f0f0ffd9893df3dbaabea38f36587bc170c1ad711a5ae65e58bfa6",
+    "app/validation-study.tsx": "30d315b9a8ef5df27a2cdd611c5352e3160bf7c21dfbe1ced696015aa1904b8e",
     "build/sites-vite-plugin.ts": "81b7cbfaeb970611572256aba0e313425beb3809f6426f63750696c15d9c756b",
     "next.config.ts": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc",
     "package-lock.json": "321b1735ee27998a5a962d66c2ca829a8a9cbe8bf267c3a794c793d093a3718b",
@@ -25,11 +26,14 @@
     "worker/index.ts": "d12e31d4f7c88234b6f84d6a4616550a5f9e4ad7e018954a844860bc54085c81"
   },
   "assets": {
+    "public/evidence.json": "8f0ddd932ab56933a5245e814f2403e39d097984592a3a98b7a0ebf72b2dc288",
     "public/favicon.svg": "56970036e11f010630f3acc4beb92a23e7132eb92481262cc45123878fa9e01c",
-    "public/og.png": "ac59900e6b6066b8bb7b4d3af1882e4057c89f89aa81dda113df1d6f8e01a83f",
+    "public/og.png": "0d19d53fc461bd66bcbda1b94b784838f5647e11cac5b7264b2c69fcd3f4ebc5",
     "public/studies/cdc-places.json": "87a9fe2de5314b1d71c3a5996f226b2fa3189af64eafddce6bca1df3725d1434",
     "public/studies/county-access.json": "4b4f4e0314935319673179039820a9d798fe329e85dc6318b2d09b0b03aba890",
     "public/studies/frontier.csv": "4174cc5e2724f2be8257df914e960e880f55484eada360b88d9c0cef87fa4220",
-    "public/studies/source.json": "05eff8f0a454cff1a05917d5637cd07a980768a05b29852ea9d921590bc07ca2"
+    "public/studies/source.json": "05eff8f0a454cff1a05917d5637cd07a980768a05b29852ea9d921590bc07ca2",
+    "public/study.css": "f5242de9981f4f3d9f363bc48a9ebd4b1c245700bee5fe1ca7a2763dfb73aa3b",
+    "public/study.js": "0518023494914479c9385ce5af91d7450e55868f1b1c5fd17fb62ea51f951f0f"
   }
 }

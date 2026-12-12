@@ -62,3 +62,9 @@ After an intentional study refresh, run `python3 product/rebuild.py --write`, re
 <img src="screens/mobile.png" alt="Suffolk County access atlas on a phone" width="310">
 
 </details>
+
+## Which two sites hold up under pressure?
+
+A plan chosen for the toughest conditions raises the weaker group’s worst coverage from 16.02% to 22.65%. Under ideal conditions, total coverage falls from 49.94% to 40.29%.
+
+[Open the comparison](https://civicdecision-os.limingrui2.chatgpt.site/?study=worst-case) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)

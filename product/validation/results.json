@@ -1,0 +1,815 @@
+{
+  "source_sha256": "87a9fe2de5314b1d71c3a5996f226b2fa3189af64eafddce6bca1df3725d1434",
+  "tracts": 222,
+  "priority_tracts": 56,
+  "radius_km": 2.5,
+  "pairs": 24531,
+  "scenarios": 18,
+  "proxy": 77441.921,
+  "plans": [
+    {
+      "plan": "total",
+      "sites": [
+        "25025070901",
+        "25025092300"
+      ],
+      "worst_floor": 16.016,
+      "mean_floor": 24.4,
+      "baseline": {
+        "detour": 1,
+        "capacity": null,
+        "shock": "base",
+        "overall": 49.939,
+        "priority": 72.37,
+        "other": 33.959,
+        "floor": 33.959,
+        "best_floor": 39.024
+      },
+      "scenarios": [
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 30.991,
+          "priority": 30.991,
+          "other": 30.991,
+          "floor": 30.991,
+          "best_floor": 30.991
+        },
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 28.071,
+          "priority": 28.071,
+          "other": 28.071,
+          "floor": 28.071,
+          "best_floor": 28.071
+        },
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 27.043,
+          "priority": 27.043,
+          "other": 27.043,
+          "floor": 27.043,
+          "best_floor": 27.043
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 44.189,
+          "priority": 58.549,
+          "other": 33.959,
+          "floor": 33.959,
+          "best_floor": 37.205
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 42.107,
+          "priority": 51.257,
+          "other": 33.959,
+          "floor": 33.959,
+          "best_floor": 37.157
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 39.75,
+          "priority": 49.912,
+          "other": 33.959,
+          "floor": 33.959,
+          "best_floor": 37.157
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 30.991,
+          "priority": 38.201,
+          "other": 25.855,
+          "floor": 25.855,
+          "best_floor": 29.252
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 28.071,
+          "priority": 30.561,
+          "other": 25.855,
+          "floor": 25.855,
+          "best_floor": 28.071
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 27.043,
+          "priority": 29.127,
+          "other": 25.855,
+          "floor": 25.855,
+          "best_floor": 27.043
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 36.142,
+          "priority": 50.583,
+          "other": 25.855,
+          "floor": 25.855,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 37.503,
+          "priority": 50.583,
+          "other": 25.855,
+          "floor": 25.855,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 34.832,
+          "priority": 50.583,
+          "other": 25.855,
+          "floor": 25.855,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 25.286,
+          "priority": 38.298,
+          "other": 16.016,
+          "floor": 16.016,
+          "best_floor": 23.438
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 26.218,
+          "priority": 37.674,
+          "other": 16.016,
+          "floor": 16.016,
+          "best_floor": 22.908
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 24.105,
+          "priority": 38.298,
+          "other": 16.016,
+          "floor": 16.016,
+          "best_floor": 23.099
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 25.286,
+          "priority": 38.298,
+          "other": 16.016,
+          "floor": 16.016,
+          "best_floor": 23.646
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 26.512,
+          "priority": 38.298,
+          "other": 16.016,
+          "floor": 16.016,
+          "best_floor": 23.646
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 24.105,
+          "priority": 38.298,
+          "other": 16.016,
+          "floor": 16.016,
+          "best_floor": 23.646
+        }
+      ]
+    },
+    {
+      "plan": "priority",
+      "sites": [
+        "25025080300",
+        "25025100100"
+      ],
+      "worst_floor": 8.698,
+      "mean_floor": 15.619,
+      "baseline": {
+        "detour": 1,
+        "capacity": null,
+        "shock": "base",
+        "overall": 46.976,
+        "priority": 77.214,
+        "other": 25.434,
+        "floor": 25.434,
+        "best_floor": 39.024
+      },
+      "scenarios": [
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 30.991,
+          "priority": 38.791,
+          "other": 25.434,
+          "floor": 25.434,
+          "best_floor": 30.991
+        },
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 28.071,
+          "priority": 31.033,
+          "other": 25.434,
+          "floor": 25.434,
+          "best_floor": 28.071
+        },
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 27.043,
+          "priority": 29.865,
+          "other": 25.434,
+          "floor": 25.434,
+          "best_floor": 27.043
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 41.333,
+          "priority": 63.65,
+          "other": 25.434,
+          "floor": 25.434,
+          "best_floor": 37.205
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 40.548,
+          "priority": 57.521,
+          "other": 25.434,
+          "floor": 25.434,
+          "best_floor": 37.157
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 37.018,
+          "priority": 57.343,
+          "other": 25.434,
+          "floor": 25.434,
+          "best_floor": 37.157
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 27.484,
+          "priority": 48.202,
+          "other": 12.725,
+          "floor": 12.725,
+          "best_floor": 29.252
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 27.025,
+          "priority": 43.084,
+          "other": 12.725,
+          "floor": 12.725,
+          "best_floor": 28.071
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 24.546,
+          "priority": 45.288,
+          "other": 12.725,
+          "floor": 12.725,
+          "best_floor": 27.043
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 32.669,
+          "priority": 60.665,
+          "other": 12.725,
+          "floor": 12.725,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 34.043,
+          "priority": 57.983,
+          "other": 12.725,
+          "floor": 12.725,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 30.128,
+          "priority": 60.665,
+          "other": 12.725,
+          "floor": 12.725,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 23.616,
+          "priority": 44.556,
+          "other": 8.698,
+          "floor": 8.698,
+          "best_floor": 23.438
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 23.78,
+          "priority": 40.718,
+          "other": 8.698,
+          "floor": 8.698,
+          "best_floor": 22.908
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 21.715,
+          "priority": 44.556,
+          "other": 8.698,
+          "floor": 8.698,
+          "best_floor": 23.099
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 23.616,
+          "priority": 44.556,
+          "other": 8.698,
+          "floor": 8.698,
+          "best_floor": 23.646
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 25.588,
+          "priority": 44.556,
+          "other": 8.698,
+          "floor": 8.698,
+          "best_floor": 23.646
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 21.715,
+          "priority": 44.556,
+          "other": 8.698,
+          "floor": 8.698,
+          "best_floor": 23.646
+        }
+      ]
+    },
+    {
+      "plan": "balanced",
+      "sites": [
+        "25025070902",
+        "25025160102"
+      ],
+      "worst_floor": 14.989,
+      "mean_floor": 23.564,
+      "baseline": {
+        "detour": 1,
+        "capacity": null,
+        "shock": "base",
+        "overall": 41.128,
+        "priority": 44.081,
+        "other": 39.024,
+        "floor": 39.024,
+        "best_floor": 39.024
+      },
+      "scenarios": [
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 28.657,
+          "priority": 28.657,
+          "other": 28.657,
+          "floor": 28.657,
+          "best_floor": 30.991
+        },
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 27.147,
+          "priority": 27.147,
+          "other": 27.147,
+          "floor": 27.147,
+          "best_floor": 28.071
+        },
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 26.731,
+          "priority": 26.731,
+          "other": 26.731,
+          "floor": 26.731,
+          "best_floor": 27.043
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 36.405,
+          "priority": 36.405,
+          "other": 36.405,
+          "floor": 36.405,
+          "best_floor": 37.205
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 34.165,
+          "priority": 34.165,
+          "other": 34.165,
+          "floor": 34.165,
+          "best_floor": 37.157
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 33.491,
+          "priority": 33.491,
+          "other": 33.491,
+          "floor": 33.491,
+          "best_floor": 37.157
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 25.787,
+          "priority": 27.072,
+          "other": 24.871,
+          "floor": 24.871,
+          "best_floor": 29.252
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 24.548,
+          "priority": 24.548,
+          "other": 24.548,
+          "floor": 24.548,
+          "best_floor": 28.071
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 23.6,
+          "priority": 23.6,
+          "other": 23.6,
+          "floor": 23.6,
+          "best_floor": 27.043
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 29.128,
+          "priority": 35.105,
+          "other": 24.871,
+          "floor": 24.871,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 29.692,
+          "priority": 35.105,
+          "other": 24.871,
+          "floor": 24.871,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 28.586,
+          "priority": 35.105,
+          "other": 24.871,
+          "floor": 24.871,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 21.726,
+          "priority": 31.184,
+          "other": 14.989,
+          "floor": 14.989,
+          "best_floor": 23.438
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 22.193,
+          "priority": 30.282,
+          "other": 14.989,
+          "floor": 14.989,
+          "best_floor": 22.908
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 20.764,
+          "priority": 30.897,
+          "other": 14.989,
+          "floor": 14.989,
+          "best_floor": 23.099
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 21.726,
+          "priority": 31.184,
+          "other": 14.989,
+          "floor": 14.989,
+          "best_floor": 23.646
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 22.617,
+          "priority": 31.184,
+          "other": 14.989,
+          "floor": 14.989,
+          "best_floor": 23.646
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 20.868,
+          "priority": 31.184,
+          "other": 14.989,
+          "floor": 14.989,
+          "best_floor": 23.646
+        }
+      ]
+    },
+    {
+      "plan": "robust",
+      "sites": [
+        "25025010404",
+        "25025100500"
+      ],
+      "worst_floor": 22.653,
+      "mean_floor": 26.608,
+      "baseline": {
+        "detour": 1,
+        "capacity": null,
+        "shock": "base",
+        "overall": 40.293,
+        "priority": 52.981,
+        "other": 31.253,
+        "floor": 31.253,
+        "best_floor": 39.024
+      },
+      "scenarios": [
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 30.991,
+          "priority": 30.991,
+          "other": 30.991,
+          "floor": 30.991,
+          "best_floor": 30.991
+        },
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 28.071,
+          "priority": 28.071,
+          "other": 28.071,
+          "floor": 28.071,
+          "best_floor": 28.071
+        },
+        {
+          "detour": 1,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 27.043,
+          "priority": 27.043,
+          "other": 27.043,
+          "floor": 27.043,
+          "best_floor": 27.043
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 40.231,
+          "priority": 52.833,
+          "other": 31.253,
+          "floor": 31.253,
+          "best_floor": 37.205
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 39.023,
+          "priority": 47.749,
+          "other": 31.253,
+          "floor": 31.253,
+          "best_floor": 37.157
+        },
+        {
+          "detour": 1,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 36.324,
+          "priority": 45.221,
+          "other": 31.253,
+          "floor": 31.253,
+          "best_floor": 37.157
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 28.922,
+          "priority": 31.487,
+          "other": 27.095,
+          "floor": 27.095,
+          "best_floor": 29.252
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 28.011,
+          "priority": 29.04,
+          "other": 27.095,
+          "floor": 27.095,
+          "best_floor": 28.071
+        },
+        {
+          "detour": 1.25,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 26.419,
+          "priority": 26.419,
+          "other": 26.419,
+          "floor": 26.419,
+          "best_floor": 27.043
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 32.022,
+          "priority": 38.938,
+          "other": 27.095,
+          "floor": 27.095,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 32.674,
+          "priority": 38.938,
+          "other": 27.095,
+          "floor": 27.095,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.25,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 31.394,
+          "priority": 38.938,
+          "other": 27.095,
+          "floor": 27.095,
+          "best_floor": 29.916
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "base",
+          "overall": 24.928,
+          "priority": 27.762,
+          "other": 22.908,
+          "floor": 22.908,
+          "best_floor": 23.438
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "priority",
+          "overall": 23.78,
+          "priority": 24.759,
+          "other": 22.908,
+          "floor": 22.908,
+          "best_floor": 22.908
+        },
+        {
+          "detour": 1.5,
+          "capacity": 12000,
+          "shock": "other",
+          "overall": 22.653,
+          "priority": 22.653,
+          "other": 22.653,
+          "floor": 22.653,
+          "best_floor": 23.099
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "base",
+          "overall": 25.375,
+          "priority": 28.837,
+          "other": 22.908,
+          "floor": 22.908,
+          "best_floor": 23.646
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "priority",
+          "overall": 25.701,
+          "priority": 28.837,
+          "other": 22.908,
+          "floor": 22.908,
+          "best_floor": 23.646
+        },
+        {
+          "detour": 1.5,
+          "capacity": 18000,
+          "shock": "other",
+          "overall": 25.061,
+          "priority": 28.837,
+          "other": 22.908,
+          "floor": 22.908,
+          "best_floor": 23.646
+        }
+      ]
+    }
+  ]
+}
