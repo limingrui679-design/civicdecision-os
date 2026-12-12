@@ -23,7 +23,9 @@
     },
     "satori": {
       "fflate": "0.7.5"
-    }
+    },
+    "ws": "8.23.0",
+    "terser": "5.51.3"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.70.2",

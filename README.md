@@ -1,6 +1,10 @@
 # CivicDecision OS
 
-Compare public-service locations under explicit budget and access targets, then export the calculations in a DecisionPack. [Open the interactive walkthrough](https://civicdecision-os.limingrui2.chatgpt.site) · [Browse the documentation](https://limingrui679-design.github.io/civicdecision-os/)
+Compare public-service locations under explicit budget and access targets, then export the calculations in a DecisionPack. [**Live Demo**](https://civicdecision-os.limingrui2.chatgpt.site/) · [Architecture and checks](product/) · [Mobile view](product/screens/mobile.png) · [Browse the documentation](https://limingrui679-design.github.io/civicdecision-os/)
+
+**Suffolk County access atlas.** Choose two sites and a 2.5 km radius. Switch from countywide need to priority areas to see which tracts gain coverage.
+
+[![Suffolk County site plans with estimated transport hardship coverage](product/screens/desktop.png)](https://civicdecision-os.limingrui2.chatgpt.site/)
 
 [![Minimum service radius for 40 budget and coverage combinations](examples/suffolk-radius-frontier/frontier.svg)](examples/suffolk-radius-frontier/)
 

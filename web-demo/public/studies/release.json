@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/limingrui679-design/civicdecision-os",
+  "research_revision": "d0eccdbeb263881713d36d9e0a3500d901bfe0fa",
+  "demo": "https://civicdecision-os.limingrui2.chatgpt.site",
+  "algorithm": "SHA-256",
+  "source": {
+    "app/atlas.css": "9685cd2d54306ca53f3d0825c479c8abfce62d571834ebf97fc83c7ff603f1a7",
+    "app/case-study.tsx": "a6f34bc80bbab5005f117ddae5ce25ec19edd40eecfad3a2370451677762884e",
+    "app/county.tsx": "0a6ca50e4917624c7f6434de9369fd2d633d1ca479aba4674438b0a15e6e44fd",
+    "app/coverage.json": "edf38783a6c8d60bc22feebb88d6b689536d604401a40292455ffc7a583b6f96",
+    "app/frontier.json": "6c0d953b104b423d138aba738ecfa54172915cf8d60e49fcaa54832cf1a5ee3b",
+    "app/globals.css": "e384e06e7430dddcab8f03ecc10314ca4238477aafe6f31fc76f64a642d38fa9",
+    "app/layout.tsx": "50fcf9cdff48d3d2dee00e360f56778719e976e0b1e1c12e899a8d4a2a6d4fba",
+    "app/page.tsx": "3bfdc54a98bd6ad11ec1f90b3f62d4aadacb115d588350af9195a4b0ef9b1cef",
+    "app/tracts.json": "31593b7a52f0f0ffd9893df3dbaabea38f36587bc170c1ad711a5ae65e58bfa6",
+    "build/sites-vite-plugin.ts": "81b7cbfaeb970611572256aba0e313425beb3809f6426f63750696c15d9c756b",
+    "next.config.ts": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc",
+    "package-lock.json": "321b1735ee27998a5a962d66c2ca829a8a9cbe8bf267c3a794c793d093a3718b",
+    "package.json": "2496d2d16a68e76bacaf88a7691cf60862597058daee344f4dc9610a31994e95",
+    "postcss.config.mjs": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+    "tsconfig.json": "1c9ea4bc25b28d6ff89e0f9fd57ae9a670051b23e1b01f0ca567da1fe391ceb7",
+    "vendor/README.md": "b5d9adb41a19b145670c1078ca9c609b87424874da7f631e67b92313bed1bbb7",
+    "vendor/image-size-2.0.3-civic.1.tgz": "a106e83d1e6539950c1b8345ed8bf661d66b1461541f03551d8f6d58ea8d045d",
+    "vite.config.ts": "473241d20d98f5985ab3ceb2554ac423e0dff938cf86ba5037f5728abd56208a",
+    "worker/index.ts": "d12e31d4f7c88234b6f84d6a4616550a5f9e4ad7e018954a844860bc54085c81"
+  },
+  "assets": {
+    "public/favicon.svg": "56970036e11f010630f3acc4beb92a23e7132eb92481262cc45123878fa9e01c",
+    "public/og.png": "ac59900e6b6066b8bb7b4d3af1882e4057c89f89aa81dda113df1d6f8e01a83f",
+    "public/studies/cdc-places.json": "87a9fe2de5314b1d71c3a5996f226b2fa3189af64eafddce6bca1df3725d1434",
+    "public/studies/county-access.json": "4b4f4e0314935319673179039820a9d798fe329e85dc6318b2d09b0b03aba890",
+    "public/studies/frontier.csv": "4174cc5e2724f2be8257df914e960e880f55484eada360b88d9c0cef87fa4220",
+    "public/studies/source.json": "05eff8f0a454cff1a05917d5637cd07a980768a05b29852ea9d921590bc07ca2"
+  }
+}
