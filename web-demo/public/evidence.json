@@ -1,0 +1,186 @@
+{
+  "name": "CivicDecision OS",
+  "key": "civic",
+  "ink": "#155852",
+  "pale": "#e6f2ee",
+  "bg": "#10353b",
+  "accent": "#ffb194",
+  "headline": "Two sites. Eighteen stress tests.",
+  "context": "Suffolk County  /  222 tracts",
+  "cap": "Lowest group coverage across scenarios",
+  "nav": "Access under stress",
+  "repo": "https://github.com/limingrui679-design/civicdecision-os/tree/main/product/validation",
+  "tag": "Suffolk County · 24,531 possible pairs",
+  "title": "Which two sites hold up under pressure?",
+  "lead": "A plan chosen for the toughest conditions raises the weaker group’s worst coverage from 16.02% to 22.65%. Under ideal conditions, total coverage falls from 49.94% to 40.29%.",
+  "source": "CDC PLACES · 222 census tracts · Suffolk County, Massachusetts",
+  "method": "Enumerate every pair of tract centres. In each of 18 cases change the detour factor, capacity per site and which group has 25% higher demand. Allocate divisible demand to maximize the lower of the two group coverage rates. Pick the pair with the best worst case.",
+  "scope": "The 56 priority tracts and the other 166 are evaluated separately. The 2.5 km radius and detour factors approximate access. Capacity and demand shocks are scenarios. Local travel evidence would be needed to choose actual sites.",
+  "views": [
+    {
+      "id": "worst-case",
+      "label": "Worst case",
+      "axis": "Minimum group coverage across 18 cases",
+      "unit": "percent covered",
+      "note": "For each pair, take the lower group coverage and then its worst scenario.",
+      "question": "Which plan clears a 20% floor?",
+      "read": "The robust pair is the only one that can reach the target in every case. The table lists the two tract identifiers for each objective.",
+      "rows": [
+        [
+          "Total need",
+          16.016,
+          null,
+          null,
+          "Tracts 25025070901 and 25025092300"
+        ],
+        [
+          "Priority first",
+          8.698,
+          null,
+          null,
+          "Tracts 25025080300 and 25025100100"
+        ],
+        [
+          "Balanced",
+          14.989,
+          null,
+          null,
+          "Tracts 25025070902 and 25025160102"
+        ],
+        [
+          "Robust",
+          22.653,
+          null,
+          null,
+          "Tracts 25025010404 and 25025100500"
+        ]
+      ],
+      "goal": 20,
+      "step": 1,
+      "precision": 2,
+      "direction": "ge"
+    },
+    {
+      "id": "total-reach",
+      "label": "Total reach",
+      "axis": "Overall coverage with unrestricted capacity",
+      "unit": "percent covered",
+      "note": "Baseline demand and no detour penalty. This view counts total modelled need.",
+      "question": "How much coverage would you trade?",
+      "read": "Maximizing the floor protects one group at a cost to total reach. Set a minimum overall requirement first, then check which remaining plans satisfy the worst-case target.",
+      "rows": [
+        [
+          "Total need",
+          49.939,
+          null,
+          null,
+          "Tracts 25025070901 and 25025092300"
+        ],
+        [
+          "Priority first",
+          46.976,
+          null,
+          null,
+          "Tracts 25025080300 and 25025100100"
+        ],
+        [
+          "Balanced",
+          41.128,
+          null,
+          null,
+          "Tracts 25025070902 and 25025160102"
+        ],
+        [
+          "Robust",
+          40.293,
+          null,
+          null,
+          "Tracts 25025010404 and 25025100500"
+        ]
+      ],
+      "goal": 45,
+      "step": 1,
+      "precision": 2,
+      "direction": "ge"
+    },
+    {
+      "id": "each-plan",
+      "label": "Each plan",
+      "axis": "Mean of the two-group floor across cases",
+      "unit": "percent covered",
+      "note": "Each of 18 stress cases receives equal weight. No probability is assigned to a scenario.",
+      "question": "Which result depends on pessimism?",
+      "read": "Compare a plan’s typical floor with its worst floor. The two metrics express different planning preferences.",
+      "rows": [
+        [
+          "Total need",
+          24.4,
+          null,
+          null,
+          "Tracts 25025070901 and 25025092300"
+        ],
+        [
+          "Priority first",
+          15.619,
+          null,
+          null,
+          "Tracts 25025080300 and 25025100100"
+        ],
+        [
+          "Balanced",
+          23.564,
+          null,
+          null,
+          "Tracts 25025070902 and 25025160102"
+        ],
+        [
+          "Robust",
+          26.608,
+          null,
+          null,
+          "Tracts 25025010404 and 25025100500"
+        ]
+      ],
+      "goal": 25,
+      "step": 1,
+      "precision": 2,
+      "direction": "ge"
+    },
+    {
+      "id": "detour",
+      "label": "Detour",
+      "axis": "Worst floor for the robust plan",
+      "unit": "percent covered",
+      "note": "At each detour factor, take the minimum across six capacity and demand cases.",
+      "question": "What happens if journeys get longer?",
+      "read": "The robust sites stay fixed while the effective reach shrinks. These factors are stress assumptions, not measured street travel times.",
+      "rows": [
+        [
+          "1 × direct",
+          27.043,
+          null,
+          null,
+          "Two capacities · three demand profiles"
+        ],
+        [
+          "1.25 × direct",
+          26.419,
+          null,
+          null,
+          "Two capacities · three demand profiles"
+        ],
+        [
+          "1.5 × direct",
+          22.653,
+          null,
+          null,
+          "Two capacities · three demand profiles"
+        ]
+      ],
+      "goal": 20,
+      "step": 1,
+      "precision": 2,
+      "direction": "ge"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import checkStudy from "./validation/browser.mjs";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -186,6 +187,10 @@ async function civic(p, w, m) {
             });
           }
           if (w === 1024) await files(p);
+          if (w === 390 || w === 1440) {
+            m.validation = await checkStudy(p, true);
+            await p.evaluate(() => window.scrollTo(0, 0));
+          }
           if (w === 390 || w === 1440) await civic(p, w, m);
         } catch (e) {
           errors.push([w, e.stack.slice(0, 670)]);

@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       siteName: "CivicDecision OS",
-      images: [{ url: "/og.png", width: 1200, height: 627, alt: "CivicDecision OS — urban decisions with an evidence trail" }],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Lowest group coverage across scenarios. A plan chosen for the toughest conditions raises the weaker group’s worst coverage from 16.02% to 22.65%. Under ideal conditions, total coverage falls from 49.94% to 40.29%." }],
     },
     twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   };
