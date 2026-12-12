@@ -62,6 +62,15 @@ export function County() {
     ["Priority target", [50, 60, 75, 90, 100], target, setTarget],
   ];
   const thresholds = frontier.filter((x) => x.all === overall && x.priority === target);
+  const [trace, setTrace] = useState(false);
+  const initial = new Set(rows[1].reached),
+    revised = new Set(rows[2].reached);
+  const transitions = areas.map((_, j) =>
+    initial.has(j) ? (revised.has(j) ? 0 : 2) : revised.has(j) ? 1 : 3,
+  );
+  const groups = ["Both plans", "Gained", "Lost", "Neither"];
+  const fills = ["#21615d", "#006ba6", "#ad411d", "#c6dbd5"];
+  const counts = groups.map((_, j) => transitions.filter((t) => t === j).length);
   const change = active[fields[lens]] - rows[0][fields[lens]];
   return (
     <>
@@ -74,8 +83,8 @@ export function County() {
               <br /> place <em>{budget === 1 ? "one site" : "two sites"}?</em>
             </h1>
             <p>
-              A ten-tract pilot picked service locations. Which sites would reach more adults facing
-              transportation hardship across all 222 tracts?
+              Two plans compete for the same budget. Should sites cover the most need overall or
+              reach more of the 56 tracts with the highest hardship rates?
             </p>
             <div className="cd-config">
               <Choice title="Sites" active={budget} values={[1, 2]} select={setBudget} />
@@ -108,7 +117,10 @@ export function County() {
                 <button
                   data-plan={i}
                   key={row.method}
-                  onClick={() => setMethod(i)}
+                  onClick={() => {
+                    setMethod(i);
+                    setTrace(false);
+                  }}
                   aria-pressed={method === i}
                 >
                   <span>{names[i]}</span>
@@ -137,14 +149,19 @@ export function County() {
                 </>
               )}
             </p>
-            <a className="cd-text" href="#comparison">
-              Compare all three plans
-            </a>
+            <div className="cd-trace">
+              <button aria-pressed={trace} onClick={() => setTrace(!trace)}>
+                {trace ? "Show selected plan" : "Trace changes"}
+              </button>
+              <a className="cd-text" href="#comparison">
+                Compare all three plans
+              </a>
+            </div>
           </div>
         </div>
         <figure className="cd-map">
           <figcaption>
-            <span>{names[method]}</span>
+            <span>{trace ? "Total need first to priority first" : names[method]}</span>
             <button onClick={() => showPriority(!priority)} aria-pressed={priority}>
               Highlight priority tracts
             </button>
@@ -154,10 +171,12 @@ export function County() {
               viewBox="-13.9 -12.9 27.8 25.8"
               role="img"
               aria-label={
-                names[method] +
-                ", " +
-                active.covered_tracts +
-                " of 222 modeled tract centers in reach"
+                trace
+                  ? `Priority plan gains ${counts[1]} tract centers and loses ${counts[2]} compared with total need first`
+                  : names[method] +
+                    ", " +
+                    active.covered_tracts +
+                    " of 222 modeled tract centers in reach"
               }
             >
               <defs>
@@ -182,13 +201,18 @@ export function County() {
                     data-tract={a.id}
                     onClick={() => select(i)}
                     className="cd-tract"
-                    fill={covered.has(i) ? "#15776e" : "#a9c7bd"}
+                    data-change={trace ? groups[transitions[i]] : undefined}
+                    fill={trace ? fills[transitions[i]] : covered.has(i) ? "#15776e" : "#a9c7bd"}
                   >
                     <title>
                       {"Tract " +
                         label(a.id) +
                         " · " +
-                        (covered.has(i) ? "In reach" : "Outside radius") +
+                        (trace
+                          ? groups[transitions[i]]
+                          : covered.has(i)
+                            ? "In reach"
+                            : "Outside radius") +
                         " · " +
                         a.rate +
                         "% transport hardship"}
@@ -201,35 +225,43 @@ export function County() {
                   areas.map((a) =>
                     a.p ? <path key={a.id} fill="url(#hatch)" d={a.shape} /> : null,
                   )}
-                {sites.map((i) => (
-                  <circle
-                    key={i}
-                    cx={areas[i].xy[0]}
-                    cy={areas[i].xy[1]}
-                    r={radius}
-                    fill="#ff885e12"
-                    stroke="#ab391d"
-                    strokeWidth=".072"
-                    strokeDasharray=".21 .11"
-                  />
-                ))}
-                {areas.map((a, i) => (
-                  <circle
-                    key={a.id}
-                    cx={a.xy[0]}
-                    cy={a.xy[1]}
-                    r=".053"
-                    fill={covered.has(i) ? "#e3fff0" : "#567e7c"}
-                  />
-                ))}
+                {!trace &&
+                  sites.map((i) => (
+                    <circle
+                      key={i}
+                      cx={areas[i].xy[0]}
+                      cy={areas[i].xy[1]}
+                      r={radius}
+                      fill="#ff885e12"
+                      stroke="#ab391d"
+                      strokeWidth=".072"
+                      strokeDasharray=".21 .11"
+                    />
+                  ))}
+                {!trace &&
+                  areas.map((a, i) => (
+                    <circle
+                      key={a.id}
+                      cx={a.xy[0]}
+                      cy={a.xy[1]}
+                      r=".053"
+                      fill={covered.has(i) ? "#e3fff0" : "#567e7c"}
+                    />
+                  ))}
                 <path fill="none" d={point.shape} stroke="#102b32" strokeWidth=".11" />
-                {sites.map((i) => (
-                  <g key={i} transform={"translate(" + areas[i].xy.join(" ") + ")"}>
-                    <circle r=".44" fill="#102b32" stroke="#fff" strokeWidth=".085" />
-                    <circle r=".235" fill="#ff8967" />
-                  </g>
-                ))}
-                <g fill="#294952" fontSize=".67" fontFamily="Arial,sans-serif">
+                {!trace &&
+                  sites.map((i) => (
+                    <g key={i} transform={"translate(" + areas[i].xy.join(" ") + ")"}>
+                      <circle r=".44" fill="#102b32" stroke="#fff" strokeWidth=".085" />
+                      <circle r=".235" fill="#ff8967" />
+                    </g>
+                  ))}
+                <g
+                  fill="#294952"
+                  className="cd-map-scale"
+                  fontSize=".67"
+                  fontFamily="Arial,sans-serif"
+                >
                   <text x="-12.7" y="-11.25" letterSpacing=".08">
                     SUFFOLK
                   </text>
@@ -253,12 +285,23 @@ export function County() {
               </g>
             </svg>
           </div>
-          <div className="cd-legend">
-            <span>In reach</span>
-            <span>Outside</span>
-            <span>Candidate site</span>
-            {priority && <span>Priority</span>}
-          </div>
+          {trace ? (
+            <div className="cd-key">
+              {groups.map((g, j) => (
+                <span key={g}>
+                  <i style={{ background: fills[j] }} />
+                  {g} {counts[j]}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <div className="cd-legend">
+              <span>In reach</span>
+              <span>Outside</span>
+              <span>Candidate site</span>
+              {priority && <span>Priority</span>}
+            </div>
+          )}
           <div className="cd-inspect">
             <label>
               Tract
@@ -274,9 +317,13 @@ export function County() {
                 ))}
               </select>
             </label>
-            <p data-inspection={point.id}>
-              {covered.has(focus) ? "In reach" : "Outside radius"} ·{" "}
-              {point.adult.toLocaleString("en-US")} adults · {point.rate.toFixed(1)}% transport
+            <p data-inspection={point.id} aria-live="polite">
+              {trace
+                ? groups[transitions[focus]]
+                : covered.has(focus)
+                  ? "In reach"
+                  : "Outside radius"}{" "}
+              · {point.adult.toLocaleString("en-US")} adults · {point.rate.toFixed(1)}% transport
               hardship{point.p ? " · Priority" : ""}
             </p>
           </div>
@@ -286,6 +333,30 @@ export function County() {
         <div>
           <p className="cd-label">County comparison</p>
           <h2>Who gains access?</h2>
+          <div className="cd-shift" aria-live="polite">
+            <p>
+              Switching from total need first to priority first brings{" "}
+              <b>{counts[1]} tract centers</b> into range and takes <b>{counts[2]}</b> out, at the
+              same budget and radius.
+            </p>
+            <div className="cd-stack" aria-hidden="true">
+              {counts.map((c, j) => (
+                <i key={j} style={{ width: `${(100 * c) / 222}%`, background: fills[j] }} />
+              ))}
+            </div>
+            <div className="cd-key">
+              {groups.map((g, j) => (
+                <span key={g}>
+                  <i style={{ background: fills[j] }} />
+                  {g} <b data-move={j}>{counts[j]}</b>
+                </span>
+              ))}
+            </div>
+            <p>
+              Each center counts once here. The percentages weight centers by estimated need.
+              “Added” covers the 212 tracts outside the pilot.
+            </p>
+          </div>
           <p>
             Each county plan considers {active.alternatives.toLocaleString("en-US")} possible{" "}
             {budget === 1 ? "sites" : "pairs"} at {radius} km. Priority means the 56 tracts with the

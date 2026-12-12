@@ -75,6 +75,30 @@ async function civic(p, w, m) {
         );
         choices += 3;
       }
+      const trace = p.getByRole("button", { name: "Trace changes", exact: true });
+      await trace.click();
+      await render(p);
+      const moves = geo.areas.map((v, c) =>
+        r[1].reached.includes(c)
+          ? r[2].reached.includes(c)
+            ? "Both plans"
+            : "Lost"
+          : r[2].reached.includes(c)
+            ? "Gained"
+            : "Neither",
+      );
+      assert.deepEqual(
+        await p.locator(".cd-tract").evaluateAll((a) => a.map((x) => x.dataset.change)),
+        moves,
+      );
+      assert.deepEqual(
+        await p.locator("[data-move]").allTextContents(),
+        ["Both plans", "Gained", "Lost", "Neither"].map((k) =>
+          String(moves.filter((m) => m === k).length),
+        ),
+      );
+      await p.getByRole("button", { name: "Show selected plan" }).click();
+      m.transitionChecks = (m.transitionChecks || 0) + moves.length;
       for (let k = 0; k < 3; k++) {
         await p.locator('[data-plan="' + k + '"]').evaluate((el) => el.click());
         await render(p);

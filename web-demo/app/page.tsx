@@ -21,8 +21,9 @@ const steps = [
 export default function Home() {
   return (
     <main className="cd-home" id="top">
+      <a className="cd-skip" href="#county">Skip to site comparison</a>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="CivicDecision OS home">
+        <a className="brand" href="#top" title="CivicDecision home">
           <span className="brand-mark" aria-hidden="true"><i /></span>
           <span><strong>CivicDecision</strong><small>Evidence OS</small></span>
         </a>
@@ -34,7 +35,7 @@ export default function Home() {
           <a href="#proof">Evidence</a>
           <a href="#start">Start</a>
         </nav>
-        <a className="header-link" data-repo="code" href="https://github.com/limingrui679-design/civicdecision-os/tree/main/web-demo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a className="header-link" data-repo="code" href="https://github.com/limingrui679-design/civicdecision-os/tree/main/web-demo" target="_blank" rel="noopener noreferrer">GitHub</a>
       </header>
 
       <County />
