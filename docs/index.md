@@ -9,6 +9,11 @@ preserve an infeasible or insufficient-evidence result instead of forcing a reco
 
 ## How far must a heat-relief site reach?
 
+[Compare the pilot with 222 county tracts](county-access.html){ .md-button .md-button--primary }
+
+At two sites and 2.5 km, the ten-tract selection reaches 7.13% of county-wide estimated adult transportation need. Choosing from the full county reaches 49.94%. Switch the budget and service radius to inspect the exact tract pair and its priority coverage.
+
+
 In the ten-tract Suffolk County sample, a 75% overall and 60% priority coverage target needs a centroid radius of 1.413 km with one site or 1.091 km with two.
 
 [Explore the 40-scenario access frontier](https://github.com/limingrui679-design/civicdecision-os/tree/main/examples/suffolk-radius-frontier){ .md-button .md-button--primary }

@@ -33,6 +33,8 @@ jobs:
         run: ruff check . && ruff format --check .
       - name: Reproduce Suffolk access frontier and boundary checks
         run: python examples/suffolk-radius-frontier/study.py --check
+      - name: Rebuild the full-county transfer study
+        run: python examples/suffolk-county-transfer/replay.py --check
       - name: Type-check
         run: mypy src/civicdecision
       - name: Test with branch coverage
