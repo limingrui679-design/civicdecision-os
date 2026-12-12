@@ -7,7 +7,12 @@ preserve an infeasible or insufficient-evidence result instead of forcing a reco
 [Open the public walkthrough](https://civicdecision-os.limingrui2.chatgpt.site){ .md-button .md-button--primary }
 [View the repository](https://github.com/limingrui679-design/civicdecision-os){ .md-button }
 
-![CivicDecision OS public walkthrough](assets/civicdecision-public-demo.png)
+## How far must a heat-relief site reach?
+
+In the ten-tract Suffolk County sample, a 75% overall and 60% priority coverage target needs a centroid radius of 1.413 km with one site or 1.091 km with two.
+
+[Explore the 40-scenario access frontier](https://github.com/limingrui679-design/civicdecision-os/tree/main/examples/suffolk-radius-frontier){ .md-button .md-button--primary }
+[Download the scenario table](https://raw.githubusercontent.com/limingrui679-design/civicdecision-os/main/examples/suffolk-radius-frontier/frontier.csv)
 
 ## Choose your route
 
