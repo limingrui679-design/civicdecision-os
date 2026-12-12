@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import data from "./tracts.json";
 import plans from "./coverage.json";
 import frontier from "./frontier.json";
@@ -42,15 +42,74 @@ function Choice({
   );
 }
 
+// The map and stress test use different models. A share link stores both sets
+// of controls without applying the chart's threshold to the map.
+const readPlan = () => new URL(location.href).searchParams.get("plan") || "";
+const watchPlan = (notify: () => void) => {
+  window.addEventListener("popstate", notify);
+  return () => window.removeEventListener("popstate", notify);
+};
+const defaults = {
+  budget: 2,
+  radius: 2.5,
+  method: 1,
+  lens: 0,
+  selected: null as number | null,
+  priority: false,
+  trace: false,
+  overall: 75,
+  target: 60,
+};
+
+function decodePlan(text: string) {
+  // v1 stores a tract's public GEOID so that reordering the data cannot move the marker.
+  const v =
+    /^v1-(1|2)-(1\.25|2\.5|5)-([012])-([012])-(auto|[0-9]{11})-([01])-([01])-(0|50|75|90)-(50|60|75|90|100)$/.exec(
+      text,
+    );
+  if (!v) return defaults;
+  const selected = v[5] === "auto" ? null : geo.get(v[5]);
+  if (selected === undefined) return defaults;
+  return {
+    budget: +v[1],
+    radius: +v[2],
+    method: +v[3],
+    lens: +v[4],
+    selected,
+    priority: v[6] === "1",
+    trace: v[7] === "1",
+    overall: +v[8],
+    target: +v[9],
+  };
+}
+
 export function County() {
-  const [radius, setRadius] = useState(2.5);
-  const [budget, setBudget] = useState(2);
-  const [method, setMethod] = useState(1);
-  const [selected, select] = useState<number | null>(null);
-  const [priority, showPriority] = useState(false);
-  const [overall, setOverall] = useState(75);
-  const [target, setTarget] = useState(60);
-  const [lens, setLens] = useState(0);
+  const plan = useSyncExternalStore(watchPlan, readPlan, () => "");
+  return <CountyMap key={plan} restored={decodePlan(plan)} />;
+}
+
+function CountyMap({ restored }: { restored: typeof defaults }) {
+  const [radius, setRadius] = useState(restored.radius);
+  const [budget, setBudget] = useState(restored.budget);
+  const [method, setMethod] = useState(restored.method);
+  const [selected, select] = useState(restored.selected);
+  const [priority, showPriority] = useState(restored.priority);
+  const [overall, setOverall] = useState(restored.overall);
+  const [target, setTarget] = useState(restored.target);
+  const [lens, setLens] = useState(restored.lens);
+  const [trace, setTrace] = useState(restored.trace);
+  const view = [
+    "v1",
+    budget,
+    radius,
+    method,
+    lens,
+    selected === null ? "auto" : areas[selected].id,
+    Number(priority),
+    Number(trace),
+    overall,
+    target,
+  ].join("-");
   const rows = plans.filter((v) => v.radius === radius && v.site_count === budget);
   const active = rows[method],
     covered = new Set(active.reached),
@@ -62,7 +121,6 @@ export function County() {
     ["Priority target", [50, 60, 75, 90, 100], target, setTarget],
   ];
   const thresholds = frontier.filter((x) => x.all === overall && x.priority === target);
-  const [trace, setTrace] = useState(false);
   const initial = new Set(rows[1].reached),
     revised = new Set(rows[2].reached);
   const transitions = areas.map((_, j) =>
@@ -74,7 +132,7 @@ export function County() {
   const change = active[fields[lens]] - rows[0][fields[lens]];
   return (
     <>
-      <section id="county" className="cd-atlas">
+      <section id="county" className="cd-atlas" data-map-state={view}>
         <div className="cd-question">
           <div className="cd-head">
             <p className="cd-label">Suffolk County, Massachusetts</p>

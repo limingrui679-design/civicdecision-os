@@ -261,7 +261,7 @@ async function show(origin) {
  <details class="trial-more"><summary>Table and sample details</summary><div class="trial-table"></div></details>
  <div class="trial-notes"><section><h3>How it was tested</h3><p>${escape(report.method)}</p></section><section><h3>What changes the decision</h3><p>${escape(report.scope)}</p></section></div>
  <p class="trial-source">${escape(report.source)} · <a href="${escape(report.repo)}" target="_blank" rel="noopener noreferrer">Reproduce on GitHub</a></p>
- <div class="trial-actions"><button data-set="copy">Copy view link</button><button data-set="csv">Download CSV</button><button data-set="figure">Save chart</button><a href="${dataUrl.href}" download>Study data</a></div>
+ <div class="trial-actions"><button data-set="copy">Copy chart and map link</button><button data-set="csv">Download CSV</button><button data-set="figure">Save chart</button><a href="${dataUrl.href}" download>Study data</a></div>
  <p class="trial-message" role="status"></p></div>`;
   document.body.append(d);
   opened = d;
@@ -281,9 +281,12 @@ async function show(origin) {
     const msg = by(".trial-message", d);
     const link = new URL(location.pathname, location.origin);
     for (const key of ["study", "target"]) link.searchParams.set(key, url().searchParams.get(key));
+    // Only include the rendered map settings, never unrelated query parameters.
+    const plan = by("#county")?.dataset.mapState;
+    if (plan) link.searchParams.set("plan", plan);
     try {
       await navigator.clipboard.writeText(link.href);
-      msg.textContent = "View link copied.";
+      msg.textContent = "Link copied. Close the chart to see the saved map.";
     } catch {
       msg.textContent = "Copy this view link · " + link.href;
     }
