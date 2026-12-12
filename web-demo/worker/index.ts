@@ -11,7 +11,7 @@ declare const __CIVICDECISION_PACKAGE_VERSION__: string;
 declare const __CIVICDECISION_HOSTING_PROJECT_ID__: string;
 
 interface Env {
-  ASSETS: Fetcher;
+  ASSETS: { fetch(request: Request): Promise<Response> };
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {

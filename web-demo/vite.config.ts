@@ -62,7 +62,7 @@ export default defineConfig(async () => {
         process.env.CIVICDECISION_BUILD_TIME ?? "unavailable",
       ),
       __CIVICDECISION_PACKAGE_VERSION__: JSON.stringify(packageManifest.version),
-      __CIVICDECISION_HOSTING_PROJECT_ID__: JSON.stringify(hostingConfig.id),
+      __CIVICDECISION_HOSTING_PROJECT_ID__: JSON.stringify(hostingConfig.project_id),
     },
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }

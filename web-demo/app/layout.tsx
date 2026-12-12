@@ -2,12 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
+import "./atlas.css";
 
 const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
 const title = "CivicDecision OS · Auditable urban intervention analysis";
-const description = "A public, read-only walkthrough of evidence-typed urban intervention analysis and reproducible DecisionPacks.";
+const description = "Compare service locations across 222 Suffolk County tracts, adjust distance and budget, and inspect the public data behind each modeled plan.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
