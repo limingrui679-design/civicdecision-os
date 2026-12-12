@@ -68,3 +68,9 @@ After an intentional study refresh, run `python3 product/rebuild.py --write`, re
 A plan chosen for the toughest conditions raises the weaker group’s worst coverage from 16.02% to 22.65%. Under ideal conditions, total coverage falls from 49.94% to 40.29%.
 
 [Open the comparison](https://civicdecision-os.limingrui2.chatgpt.site/?study=worst-case) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)
+
+### Share a map alongside a chart
+
+Pick a site plan and inspect a tract. Open Study, choose a comparison and adjust its reference line. **Copy chart and map link** saves the chart, reference line, site count, radius, allocation rule, coverage group, tract GEOID, map overlays and pilot targets. Open the link and press Escape to return to the saved map. The stress test uses its own two-site assumptions. Changing the map does not recompute that experiment.
+
+A versioned plan accepts only settings available in the controls. An unknown tract or malformed plan restores the default map. The link excludes unrelated query parameters.

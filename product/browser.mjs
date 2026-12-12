@@ -54,6 +54,76 @@ async function files(p) {
       }),
     );
 }
+// Capture the copy action without reading or writing a user's clipboard.
+async function sharedView(p, m) {
+  await p.getByRole("button", { name: "Trace changes", exact: true }).click();
+  const map = p.locator("#county");
+  const before = await map.getAttribute("data-map-state");
+  const tract = read("tracts").areas[221].id;
+  assert.equal(before, `v1-2-5-2-2-${tract}-1-1-90-100`);
+  await p.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async (s) => {
+          window.lastLink = s;
+        },
+      },
+    });
+    const u = new URL(location.href);
+    u.searchParams.set("unrelated", "ignore");
+    history.replaceState(history.state, "", u);
+  });
+  await p.locator("[data-study-open=head]").click();
+  await p.locator("[data-sheet]").last().click();
+  const cut = p.locator("#trial-cut");
+  await cut.press("End");
+  const reference = await cut.inputValue();
+  const sheet = await p.locator("[data-sheet][aria-pressed=true]").getAttribute("data-sheet");
+  await p.locator("[data-set=copy]").click();
+  await p.waitForFunction(() => Boolean(window.lastLink));
+  const link = new URL(await p.evaluate(() => window.lastLink));
+  assert.equal(link.origin, new URL(base).origin);
+  assert.deepEqual([...link.searchParams.keys()].sort(), ["plan", "study", "target"]);
+  assert.equal(link.searchParams.get("plan"), before);
+  await p.goto(link.href, { waitUntil: "domcontentloaded" });
+  await p.locator("#validation-study").waitFor();
+  assert.equal(
+    await p.locator("[data-sheet][aria-pressed=true]").getAttribute("data-sheet"),
+    sheet,
+  );
+  assert.equal(await cut.inputValue(), reference);
+  await p.keyboard.press("Escape");
+  await p.locator("#validation-study").waitFor({ state: "detached" });
+  assert.equal(await map.getAttribute("data-map-state"), before);
+  assert.equal(await p.locator("[data-inspection]").getAttribute("data-inspection"), tract);
+  assert.equal(await p.locator('path[fill="url(#hatch)"]').count(), 56);
+  assert.equal(await p.getByLabel("Compare coverage for").inputValue(), "2");
+  for (const faulty of [before.replace(tract, "00000000000"), "v1-9", before + "-extra"]) {
+    await p.evaluate((value) => {
+      const u = new URL(location.href);
+      u.searchParams.set("plan", value);
+      history.replaceState(history.state, "", u);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }, faulty);
+    await render(p);
+    assert.equal(await map.getAttribute("data-map-state"), "v1-2-2.5-1-0-auto-0-0-75-60");
+  }
+  for (const [sel, prop] of [
+    [".case-note > span", "color"],
+    [".boundary-ribbon > span", "backgroundColor"],
+  ]) {
+    assert.equal(
+      await p
+        .locator(sel)
+        .first()
+        .evaluate((e, k) => getComputedStyle(e)[k], prop),
+      "rgb(171, 64, 43)",
+    );
+  }
+  m.sharedView = { sheet, reference, plan: before, invalidInputs: 3 };
+}
+
 async function civic(p, w, m) {
   const rows = read("coverage"),
     fr = read("frontier"),
@@ -141,6 +211,7 @@ async function civic(p, w, m) {
   await p.locator(".case-tabs button").last().click();
   await p.getByText("Recommendation withheld", { exact: true }).first().waitFor();
   await seen(p, w, "pilot");
+  await sharedView(p, m);
 }
 (async () => {
   const browser = await chromium.launch({ channel: "chrome" });

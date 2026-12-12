@@ -802,3 +802,11 @@
     animation: none !important;
   }
 }
+
+/* Preserve the two note markers on pale backgrounds at phone sizes. */
+.cd-home .case-note > span[aria-hidden="true"] {
+  color: var(--coral-deep);
+}
+.cd-home .boundary-ribbon > span[aria-hidden="true"] {
+  background-color: var(--coral-deep);
+}
