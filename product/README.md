@@ -84,3 +84,15 @@ Using CDC PLACES, each policy chose two sites per county from 129,975 pairs in t
 Both measures are modeled estimates from the same release. The exercise tests a change of proxy and geography. It cannot establish actual trips, parcel feasibility or service use.
 
 [Compare the results](https://civicdecision-os.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
+
+## Do the same two sites work on a walking network?
+
+With 30 minutes at 5 km/h, modeled coverage in Suffolk County fell from 49.94% by radius to 35.74% on foot at the same sites. Choosing two new sites recovered 3.85 percentage points but lost coverage in 10 tracts.
+
+We held the two original locations fixed, then searched 24,531 pairs again using directed paths from 222 tract centers on OpenStreetMap. Each plan uses the same CDC PLACES demand estimates and unlimited capacity. We repeated the comparison at 3 and 4 km/h and tested long connections to the network.
+
+Speeds are assumed. Routes use mapped paths and road segments with straight connections. The model lacks crossing delays, doorways and observed travel times.
+
+[Explore all 9 comparisons](https://civicdecision-os.limingrui2.chatgpt.site/?test=0.0) · [Run the experiment](validation/extension/README.md) · [Inspect the results](validation/extension/results.json)
+
+Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.
