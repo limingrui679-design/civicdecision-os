@@ -12,6 +12,8 @@ Compare public-service locations under explicit budget and access targets, then 
 
 In a ten-tract Suffolk County sample, covering **75% of modeled overall need and 60% of priority need** takes a minimum centroid radius of **1.413 km with one site** or **1.091 km with two**. At a fixed 1.25 km standard, only the two-site budget meets both targets. The analysis checks each threshold against every permitted alternative. [Reproduce the frontier](examples/suffolk-radius-frontier/) · [See all 40 results and selected tracts](examples/suffolk-radius-frontier/frontier.csv)
 
+**[Commit to one pair across walking speeds](examples/suffolk-walking-choice/)** · On 4,026 directed routes the worst coverage gap falls from 7.20 to 3.11 points. A two-point safeguard for each group leaves only two possible pairs, and just one still meets it under a second demand measure.
+
 ## Explore the project
 
 [Compare the ten-tract plan against all 222 county tracts →](https://limingrui679-design.github.io/civicdecision-os/county-access.html) · [CDC records and exact enumeration](examples/suffolk-county-transfer/)

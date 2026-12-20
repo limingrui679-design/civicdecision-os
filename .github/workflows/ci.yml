@@ -35,6 +35,11 @@ jobs:
         run: python examples/suffolk-radius-frontier/study.py --check
       - name: Rebuild the full-county transfer study
         run: python examples/suffolk-county-transfer/replay.py --check
+      - name: Verify fixed sites over the full walking-distance interval
+        run: |
+          python examples/suffolk-walking-choice/test_study.py
+          python examples/suffolk-walking-choice/study.py --check
+          python examples/suffolk-walking-choice/certificate.py
       - name: Type-check
         run: mypy src/civicdecision
       - name: Test with branch coverage
